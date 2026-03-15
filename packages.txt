@@ -1,0 +1,13 @@
+VideoLAN.VLC
+qBittorrent.qBittorrent
+Google.Chrome
+7zip.7zip
+KDE.Okular
+Git.Git
+GitHub.cli
+Microsoft.VisualStudioCode
+OpenJS.NodeJS
+Oven-sh.Bun
+Warp.Warp
+JanDeDobbeleer.OhMyPosh
+Microsoft.CascadiaCode

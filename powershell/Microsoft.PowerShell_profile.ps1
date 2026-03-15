@@ -1,0 +1,2 @@
+oh-my-posh init pwsh --config "$env:POSH_THEMES_PATH/ys.omp.json" | Invoke-Expression
+Import-Module Terminal-Icons
