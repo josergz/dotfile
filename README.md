@@ -1,14 +1,36 @@
 # Dotfiles
 
-Setup automático para configurar mi entorno de desarrollo en Windows.
+Setup automático para configurar y personalizar mi entorno de desarrollo en Windows.
 
-## Instalación
+---
 
-1. Descargar el repositorio como **ZIP** desde GitHub.
+## 🛠️ Requisitos Previos
 
-2. Extraer la carpeta.
+- **Windows 10 / 11**
+- **PowerShell 5.1+** o **PowerShell Core (7+)**
+- Administrador de paquetes **winget** (incluido por defecto en Windows 10/11)
 
-3. Abrir **PowerShell** dentro de la carpeta del proyecto.
+---
+
+## 🚀 Instalación
+
+1. **Descargar el repositorio**
+   - Descarga el archivo **ZIP** desde GitHub y extráelo, o clona el repositorio directamente:
+     ```powershell
+     git clone [https://github.com/tu-usuario/dotfiles.git](https://github.com/tu-usuario/dotfiles.git)
+     cd dotfiles
+     ```
+
+2. **Abrir PowerShell**
+   - Navega a la carpeta del proyecto y abre una ventana de **PowerShell**.
+
+3. **Habilitar la ejecución de scripts**
+   Si aparece un error de permisos como `...no está habilitado en este sistema para ejecutar scripts`, ejecuta el siguiente comando para autorizar scripts locales de forma segura:
+
+   ```powershell
+   Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
+
+   ```
 
 4. Ejecutar:
 
