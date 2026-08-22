@@ -6,17 +6,15 @@ $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIden
 if (-not $isAdmin) {
     Write-Host "Solicitando permisos de Administrador..." -ForegroundColor Yellow
 
-    # Determina si se está usando pwsh (PowerShell 7) o powershell (PowerShell 5.1)
     $powershellExe = (Get-Process -Id $PID).Path
 
-    # Relanza el script elevado en el mismo directorio de trabajo
+    # -NoExit mantiene la ventana abierta ante cualquier imprevisto
     Start-Process -FilePath $powershellExe `
-                  -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`"" `
+                  -ArgumentList "-NoExit -NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`"" `
                   -WorkingDirectory $PSScriptRoot `
                   -Verb RunAs
     exit
 }
-
 
 # ==========================================
 # 1. VERIFICACIÓN / INSTALACIÓN DE WINGET
@@ -42,10 +40,8 @@ if (Test-Path $packages) {
         $pkg = $_.Trim()
         Write-Host "Procesando: $pkg..." -ForegroundColor Gray
 
-        # Intenta actualizar si ya existe una versión previa instalada
         winget upgrade --id $pkg -e --silent --accept-package-agreements --accept-source-agreements 2>$null
 
-        # Si el paquete no estaba instalado, procede a instalarlo
         if ($LASTEXITCODE -ne 0) {
             winget install --id $pkg -e --silent --accept-package-agreements --accept-source-agreements
         }
@@ -72,12 +68,16 @@ if (Test-Path "$PSScriptRoot/install-fonts.ps1") {
 # ==========================================
 Write-Host "`nVerificando módulos de PowerShell..." -ForegroundColor Cyan
 
-if (-not (Get-Module -ListAvailable -Name Terminal-Icons)) {
-    Install-Module Terminal-Icons -Repository PSGallery -Scope CurrentUser -Force -AllowClobber
-    Write-Host "Terminal-Icons instalado correctamente." -ForegroundColor Green
-} else {
-    Update-Module Terminal-Icons -ErrorAction SilentlyContinue
-    Write-Host "Terminal-Icons ya está presente y verificado/actualizado." -ForegroundColor Green
+try {
+    if (-not (Get-Module -ListAvailable -Name Terminal-Icons)) {
+        Install-Module Terminal-Icons -Repository PSGallery -Scope CurrentUser -Force -AllowClobber -ErrorAction Stop
+        Write-Host "Terminal-Icons instalado correctamente." -ForegroundColor Green
+    } else {
+        Update-Module Terminal-Icons -ErrorAction SilentlyContinue
+        Write-Host "Terminal-Icons ya está presente y verificado." -ForegroundColor Green
+    }
+} catch {
+    Write-Host "Aviso en módulo: $($_.Exception.Message)" -ForegroundColor Yellow
 }
 
 # ==========================================
@@ -100,5 +100,7 @@ if (Test-Path $sourceProfile) {
     Write-Host "No se encontró el archivo de perfil origen en: $sourceProfile" -ForegroundColor Yellow
 }
 
-Write-Host "`n¡Instalación y actualización completadas con éxito!" -ForegroundColor Green
-Write-Host "Reinicia tu terminal o ejecuta '. `$PROFILE' para aplicar todos los cambios." -ForegroundColor Gray
+Write-Host "`n========================================================" -ForegroundColor Green
+Write-Host " ¡Instalación y configuración completadas con éxito!   " -ForegroundColor Green
+Write-Host "========================================================" -ForegroundColor Green
+Write-Host "Puedes cerrar esta ventana de administrador." -ForegroundColor Gray
