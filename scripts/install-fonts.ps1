@@ -1,13 +1,25 @@
 $fontPath = Join-Path $PSScriptRoot "..\fonts"
 
-Get-ChildItem $fontPath -Filter *.ttf | ForEach-Object {
+if (Test-Path $fontPath) {
+    $fonts = Get-ChildItem $fontPath -Include *.ttf, *.otf -Recurse
 
-    $destination = "C:\Windows\Fonts\$($_.Name)"
+    foreach ($font in $fonts) {
+        $destination = "C:\Windows\Fonts\$($font.Name)"
 
-    if (!(Test-Path $destination)) {
+        if (!(Test-Path $destination)) {
+            Copy-Item $font.FullName $destination -Force
 
-        Copy-Item $_.FullName $destination
+            # Registrar la fuente en el Registro de Windows
+            $registryPath = "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts"
+            $fontName = $font.BaseName + " (TrueType)"
 
-        Write-Host "Fuente instalada:" $_.Name
+            Set-ItemProperty -Path $registryPath -Name $fontName -Value $font.Name
+
+            Write-Host "Fuente instalada y registrada:" $font.Name -ForegroundColor Green
+        } else {
+            Write-Host "La fuente ya existe:" $font.Name -ForegroundColor Yellow
+        }
     }
+} else {
+    Write-Host "No se encontró la carpeta fonts en: $fontPath" -ForegroundColor Red
 }

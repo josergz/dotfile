@@ -16,10 +16,6 @@ Setup automático para configurar y personalizar mi entorno de desarrollo en Win
 
 1. **Descargar el repositorio**
    - Descarga el archivo **ZIP** desde GitHub y extráelo, o clona el repositorio directamente:
-     ```powershell
-     git clone [https://github.com/tu-usuario/dotfiles.git](https://github.com/tu-usuario/dotfiles.git)
-     cd dotfiles
-     ```
 
 2. **Abrir PowerShell**
    - Navega a la carpeta del proyecto y abre una ventana de **PowerShell**.
